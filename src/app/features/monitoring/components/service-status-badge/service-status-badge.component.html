@@ -1,0 +1,4 @@
+<span class="badge" [attr.data-status]="status" [class.up]="status === 'UP'" [class.down]="status === 'DOWN'" [class.warn]="status === 'WARNING'">
+  <span class="dot" aria-hidden="true"></span>
+  <span class="text">{{ label() }}</span>
+</span>

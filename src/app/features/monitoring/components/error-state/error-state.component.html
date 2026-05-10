@@ -1,0 +1,6 @@
+<div class="panel" role="alert">
+  <p class="eyebrow">{{ title }}</p>
+  <h2 class="headline">{{ headline() }}</h2>
+  <p class="message">{{ error.message }}</p>
+  <button type="button" class="retry" (click)="retry.emit()">Retry</button>
+</div>

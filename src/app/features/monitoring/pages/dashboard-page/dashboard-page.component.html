@@ -1,0 +1,18 @@
+<section class="page" aria-labelledby="dash-title">
+  <header class="page__head">
+    <h1 id="dash-title" class="page__title">Service reliability</h1>
+    <p class="page__sub">Production and shared platform services</p>
+  </header>
+
+  @if (listError(); as err) {
+    <app-error-state title="Dashboard unavailable" [error]="err" (retry)="retryList()" />
+  } @else {
+    <div class="grid" role="list">
+      @for (svc of services(); track svc.id) {
+        <div role="listitem">
+          <app-service-card [service]="svc" />
+        </div>
+      }
+    </div>
+  }
+</section>

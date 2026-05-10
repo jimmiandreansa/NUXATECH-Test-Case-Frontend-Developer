@@ -1,0 +1,25 @@
+<section class="page" aria-labelledby="detail-title">
+  <nav class="crumb">
+    <a routerLink="/" class="crumb__link">Dashboard</a>
+    <span class="crumb__sep" aria-hidden="true">/</span>
+    <span class="crumb__here">Service</span>
+  </nav>
+
+  @if (detailError(); as dErr) {
+    <app-error-state title="Could not load service" [error]="dErr" (retry)="retryDetail()" />
+  } @else {
+    @if (detail(); as d) {
+      <header class="hero">
+        <div>
+          <h1 id="detail-title" class="hero__title">{{ d.name }}</h1>
+          <p class="hero__meta">Version {{ d.version }} · ID {{ d.id }}</p>
+        </div>
+        <app-service-status-badge [status]="d.status" />
+      </header>
+      <p class="hb">Last heartbeat: <span class="mono">{{ d.lastHeartbeat | date : 'medium' }}</span></p>
+      <app-log-stream [logs]="d.logs" />
+    } @else {
+      <p class="loading" role="status">Loading service…</p>
+    }
+  }
+</section>

@@ -1,0 +1,57 @@
+.shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.shell__header {
+  padding: var(--shell-pad-y) var(--shell-pad-x);
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--surface-header);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.shell__header-inner {
+  max-width: var(--page-max-width);
+  margin-inline: auto;
+}
+
+.shell__brand {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+
+  &:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+.shell__titles {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  line-height: 1.2;
+  min-width: 0;
+}
+
+.shell__title {
+  font-size: 1rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.shell__tagline {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  font-weight: 450;
+}
+
+.shell__main {
+  flex: 1;
+  padding: var(--shell-pad-y) var(--shell-pad-x) calc(var(--shell-pad-y) * 2);
+}

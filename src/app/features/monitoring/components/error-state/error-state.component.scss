@@ -1,0 +1,50 @@
+.panel {
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.75rem;
+  border-radius: 12px;
+  border: 1px solid var(--status-down-border);
+  background: var(--status-down-bg);
+  color: var(--status-down-fg);
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  opacity: 0.85;
+}
+
+.headline {
+  margin: 0.5rem 0 0.35rem;
+  font-size: 1.35rem;
+}
+
+.message {
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  opacity: 0.95;
+}
+
+.retry {
+  cursor: pointer;
+  border-radius: 8px;
+  border: 2px solid var(--status-down-border);
+  background: transparent;
+  color: inherit;
+  font-weight: 700;
+  padding: 0.5rem 1.1rem;
+  font-size: 0.9rem;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}

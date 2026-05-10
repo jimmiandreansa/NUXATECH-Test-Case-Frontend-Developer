@@ -1,0 +1,16 @@
+<a class="card" [routerLink]="['/services', service.id]">
+  <div class="card__head">
+    <h2 class="name">{{ service.name }}</h2>
+    <app-service-status-badge [status]="service.status" />
+  </div>
+  <dl class="meta">
+    <div>
+      <dt>Version</dt>
+      <dd>{{ service.version }}</dd>
+    </div>
+    <div>
+      <dt>Last heartbeat</dt>
+      <dd>{{ service.lastHeartbeat | date : 'medium' }}</dd>
+    </div>
+  </dl>
+</a>

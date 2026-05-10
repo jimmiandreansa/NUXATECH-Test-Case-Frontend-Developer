@@ -1,0 +1,11 @@
+<section class="log-stream" aria-label="Log stream">
+  <h3 class="title">Log stream</h3>
+  <ol class="list">
+    @for (log of logs; track log.timestamp + log.message) {
+      <li class="row">
+        <time class="ts" [attr.datetime]="log.timestamp">{{ log.timestamp | date : 'HH:mm:ss.SSS' }}</time>
+        <span class="msg">{{ log.message }}</span>
+      </li>
+    }
+  </ol>
+</section>
